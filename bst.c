@@ -17,3 +17,9 @@ Node *insert(Node *root, int data) {
         root->right = insert(root->right, data);
     return root;
 }
+
+Node *search(Node *root, int data) {
+    if (!root || root->data == data) return root;
+    if (data < root->data) return search(root->left, data);
+    return search(root->right, data);
+}
