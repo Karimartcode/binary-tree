@@ -23,3 +23,15 @@ Node *search(Node *root, int data) {
     if (data < root->data) return search(root->left, data);
     return search(root->right, data);
 }
+
+Node *find_min(Node *root) {
+    if (!root) return NULL;
+    while (root->left) root = root->left;
+    return root;
+}
+
+Node *find_max(Node *root) {
+    if (!root) return NULL;
+    while (root->right) root = root->right;
+    return root;
+}
