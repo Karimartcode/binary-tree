@@ -56,3 +56,15 @@ void postorder(Node *root) {
     postorder(root->right);
     printf("%d ", root->data);
 }
+
+int height(Node *root) {
+    if (!root) return -1;
+    int lh = height(root->left);
+    int rh = height(root->right);
+    return (lh > rh ? lh : rh) + 1;
+}
+
+int count_nodes(Node *root) {
+    if (!root) return 0;
+    return 1 + count_nodes(root->left) + count_nodes(root->right);
+}
