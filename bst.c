@@ -68,3 +68,27 @@ int count_nodes(Node *root) {
     if (!root) return 0;
     return 1 + count_nodes(root->left) + count_nodes(root->right);
 }
+
+Node *delete_node(Node *root, int data) {
+    if (!root) return NULL;
+    if (data < root->data)
+        root->left = delete_node(root->left, data);
+    else if (data > root->data)
+        root->right = delete_node(root->right, data);
+    else {
+        if (!root->left) {
+            Node *temp = root->right;
+            free(root);
+            return temp;
+        }
+        if (!root->right) {
+            Node *temp = root->left;
+            free(root);
+            return temp;
+        }
+        Node *temp = find_min(root->right);
+        root->data = temp->data;
+        root->right = delete_node(root->right, temp->data);
+    }
+    return root;
+}
