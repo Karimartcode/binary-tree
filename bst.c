@@ -92,3 +92,10 @@ Node *delete_node(Node *root, int data) {
     }
     return root;
 }
+
+void free_tree(Node *root) {
+    if (!root) return;
+    free_tree(root->left);
+    free_tree(root->right);
+    free(root);
+}
